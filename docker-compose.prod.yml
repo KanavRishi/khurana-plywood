@@ -1,0 +1,35 @@
+# Live site: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+x-api: &api
+  build: { context: ., dockerfile: docker/api.Dockerfile }
+  image: khurana-api
+  env_file: .env.production
+  restart: unless-stopped
+  depends_on: { db: { condition: service_healthy }, redis: { condition: service_started } }
+  volumes: ["uploads:/var/www/backend/storage/app"]
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment: { DOMAIN: "${DOMAIN}" }
+    ports: ["80:80", "443:443"]
+    volumes: ["./docker/Caddyfile:/etc/caddy/Caddyfile:ro", "./backend/public:/var/www/backend/public:ro", "uploads:/var/www/backend/storage/app:ro", "caddy:/data"]
+    depends_on: [api, web]
+  web:
+    build: { context: ., dockerfile: docker/web.Dockerfile, args: { API_URL: "http://proxy:8080" } }
+    restart: unless-stopped
+    environment: { API_URL: "http://proxy:8080", SITE_URL: "https://${DOMAIN}" }
+  api: { <<: *api, command: ["sh", "-c", "php artisan config:cache && php artisan route:cache && php-fpm"] }
+  worker: { <<: *api, command: ["php", "artisan", "queue:work", "redis", "--tries=3", "--backoff=30", "--max-time=3600"] }
+  scheduler: { <<: *api, command: ["php", "artisan", "schedule:work"] }
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment: { POSTGRES_DB: "${DB_DATABASE}", POSTGRES_USER: "${DB_USERNAME}", POSTGRES_PASSWORD: "${DB_PASSWORD}" }
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME}"], interval: 5s, retries: 12 }
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes: ["redis:/data"]
+volumes: { db: {}, redis: {}, uploads: {}, caddy: {} }

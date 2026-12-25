@@ -1,0 +1,14 @@
+# Development: database, Redis and a mailbox you can read at http://localhost:8025. Run the API and website on your machine.
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: khurana, POSTGRES_USER: khurana, POSTGRES_PASSWORD: khurana }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["db:/var/lib/postgresql/data", "./docker/test-db.sql:/docker-entrypoint-initdb.d/test-db.sql:ro"]
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:6379:6379"]
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+volumes: { db: {} }

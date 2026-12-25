@@ -1,0 +1,42 @@
+{
+	# The website's own server passes the visitor's address along; trust it only from inside the network.
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+# Public site. Caddy gets and renews the HTTPS certificate by itself.
+{$DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	request_body {
+		max_size 14MB
+	}
+	@api path /api/v1/* /storage/*
+	handle @api {
+		import api
+	}
+	handle {
+		reverse_proxy web:3000
+	}
+	log
+}
+
+# Inside the network only: the website's own server reads the API here.
+:8080 {
+	import api
+}
+
+(api) {
+	# Product photos come straight from disk. Quotation files are private and are never under this folder.
+	handle_path /storage/* {
+		root * /var/www/backend/storage/app/public
+		header Cache-Control "public, max-age=31536000, immutable"
+		header X-Content-Type-Options nosniff
+		file_server
+	}
+	handle {
+		root * /var/www/backend/public
+		php_fastcgi api:9000
+	}
+}

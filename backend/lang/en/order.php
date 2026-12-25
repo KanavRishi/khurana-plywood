@@ -1,0 +1,37 @@
+<?php
+
+return [
+    'subject' => 'Order :number: :status',
+    'greeting' => 'Hello :name,',
+    'total' => 'Order total: :amount',
+    'view' => 'View your order',
+    'status' => [
+        'pending' => 'Order received',
+        'payment_processing' => 'Waiting for payment',
+        'confirmed' => 'Confirmed',
+        'processing' => 'Being prepared',
+        'packed' => 'Packed',
+        'ready_for_dispatch' => 'Ready for dispatch',
+        'shipped' => 'Shipped',
+        'out_for_delivery' => 'Out for delivery',
+        'delivered' => 'Delivered',
+        'cancelled' => 'Cancelled',
+        'returned' => 'Returned',
+        'refunded' => 'Refunded',
+    ],
+    'line' => [
+        'pending' => 'We have received your order and will confirm it shortly.',
+        'payment_processing' => 'Complete your payment to confirm this order.',
+        'confirmed' => 'Your order is confirmed.',
+        'processing' => 'We are preparing your order.',
+        'packed' => 'Your order is packed.',
+        'ready_for_dispatch' => 'Your order is ready to leave our store.',
+        'shipped' => 'Your order is on its way.',
+        'out_for_delivery' => 'Your order is out for delivery today.',
+        'delivered' => 'Your order has been delivered. Thank you for shopping with us.',
+        'cancelled' => 'Your order has been cancelled.',
+        'returned' => 'We have received your returned goods.',
+        'refunded' => 'Your refund has been issued.',
+    ],
+    'code' => ['verify_email' => 'Your code to verify your email', 'reset_password' => 'Your code to reset your password', 'expires' => 'The code works for 10 minutes. If you did not ask for it, ignore this email.'],
+];

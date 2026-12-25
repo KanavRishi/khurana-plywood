@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #173f35;
+  --color-forest-deep: #0f2c25;
+  --color-walnut: #80563b;
+  --color-paper: #f8f7f3;
+  --color-gold: #c5a46d;
+  --color-ink: #252525;
+  --color-soft: #5e5b55;
+  --color-line: #dedad0;
+  --color-sand: #efebe1;
+  --color-good: #1c6b45;
+  --color-warn: #8a5a00;
+  --color-bad: #a32c22;
+  --font-sans: "Anek Latin Variable", "Anek Devanagari Variable", "Anek Gurmukhi Variable", system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius: 3px;
+  --radius-md: 4px;
+}
+
+@layer base {
+  * { border-color: var(--color-line); }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-weight: 640; font-stretch: 88%; line-height: 1.12; letter-spacing: -0.005em; text-wrap: balance; }
+  /* Devanagari and Gurmukhi carry marks above and below the line, so they need more room. */
+  :lang(hi) :is(h1, h2, h3), :lang(pa) :is(h1, h2, h3) { line-height: 1.32; letter-spacing: 0; }
+  button, [role="button"], select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-walnut); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: 1rem; }
+  @media (min-width: 768px) { .wrap { padding-inline: 2rem; } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .5rem 1.15rem; border-radius: 3px; font-weight: 560; line-height: 1.2; text-align: center; border: 1px solid transparent; transition: background-color .12s, border-color .12s; }
+  .btn:disabled { opacity: .5; }
+  .btn-main { background: var(--color-forest); color: #fff; }
+  .btn-main:hover:not(:disabled) { background: var(--color-forest-deep); }
+  .btn-line { background: #fff; border-color: #b9b3a5; color: var(--color-ink); }
+  .btn-line:hover:not(:disabled) { border-color: var(--color-forest); color: var(--color-forest); }
+  .btn-bad { background: #fff; border-color: var(--color-bad); color: var(--color-bad); }
+  .btn-sm { min-height: 34px; padding: .25rem .75rem; font-size: .9rem; }
+  .link { color: var(--color-forest); font-weight: 540; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--color-gold); }
+  .link:hover { text-decoration-color: currentColor; }
+  .field { width: 100%; min-height: 44px; padding: .5rem .7rem; background: #fff; border: 1px solid #b9b3a5; border-radius: 3px; font-size: 16px; }
+  .field:focus { outline: 2px solid var(--color-forest); outline-offset: -1px; }
+  .field[aria-invalid="true"] { border-color: var(--color-bad); }
+  .label { display: block; margin-bottom: .25rem; font-size: .92rem; font-weight: 540; }
+  .panel { background: #fff; border: 1px solid var(--color-line); border-radius: 3px; }
+  .table { width: 100%; border-collapse: collapse; font-size: .94rem; }
+  .table th { text-align: left; font-weight: 560; color: var(--color-soft); padding: .55rem .75rem; border-bottom: 1px solid var(--color-line); white-space: nowrap; }
+  .table td { padding: .6rem .75rem; border-bottom: 1px solid var(--color-line); vertical-align: middle; }
+  .table tbody tr:last-child td { border-bottom: 0; }
+  .num { text-align: right !important; }
+}
+.skeleton { background: linear-gradient(100deg, #ece8dd 40%, #f5f2ea 50%, #ece8dd 60%) 0 0 / 200% 100%; animation: sk 1.3s linear infinite; border-radius: 3px; }
+@keyframes sk { to { background-position: -200% 0; } }
